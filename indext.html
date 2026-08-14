@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Mời Lễ Cưới - Thiện Phước & Anh Thư</title>
+    <!-- Phông chữ nghệ thuật lãng mạn -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #2c1a1d, #4a2428, #2c1a1d);
+            color: #fdf2f2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 15px 40px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Khung Thiệp Main Card */
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(244, 114, 182, 0.3);
+            border-radius: 24px;
+            padding: 35px 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .tag {
+            background: linear-gradient(90deg, #f43f5e, #fb7185);
+            color: #fff;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(244, 63, 94, 0.4);
+        }
+
+        .avatar-box {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #f43f5e;
+            box-shadow: 0 0 25px rgba(244, 63, 94, 0.5);
+        }
+
+        h2 {
+            font-size: 13px;
+            color: #fca5a5;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+            color: #fecdd3;
+            font-weight: 400;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(244, 63, 94, 0.3);
+        }
+
+        .couple-names {
+            font-size: 20px;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* Chi tiết thông tin */
+        .info-box {
+            background: rgba(20, 10, 12, 0.6);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            border: 1px solid rgba(244, 114, 182, 0.2);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .info-item:last-child { margin-bottom: 0; }
+
+        /* Tiêu đề mục nhỏ */
+        .section-sub {
+            color: #fb7185;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Quote Lời Ngỏ */
+        .quote-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px 20px;
+            border: 1px solid rgba(244, 114, 182, 0.2);
+            text-align: center;
+        }
+
+        .quote-text {
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.7;
+            color: #ffe4e6;
+            font-style: italic;
+        }
+
+        /* Menu Thực Đơn Tiệc Cưới 5 Sao */
+        .menu-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px 20px;
+            border: 1px solid rgba(244, 114, 182, 0.2);
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .menu-item-card {
+            background: rgba(20, 10, 12, 0.6);
+            border-radius: 16px;
+            padding: 12px 14px;
+            border: 1px solid rgba(244, 114, 182, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-num {
+            background: linear-gradient(135deg, #fb7185, #f43f5e);
+            color: #fff;
+            font-weight: 800;
+            font-size: 12px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(244, 63, 94, 0.4);
+        }
+
+        .menu-thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(244, 114, 182, 0.3);
+        }
+
+        .menu-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-vn {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .menu-en {
+            color: #fca5a5;
+            font-size: 10px;
+            font-style: italic;
+            margin-top: 3px;
+        }
+
+        /* Menu Tiệc Trà */
+        .tea-menu-category {
+            background: rgba(20, 10, 12, 0.5);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid rgba(244, 114, 182, 0.15);
+            margin-top: 15px;
+        }
+
+        .tea-menu-img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(244, 114, 182, 0.3);
+        }
+
+        .tea-cat-title {
+            color: #fecdd3;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px dashed rgba(244, 114, 182, 0.3);
+            padding-bottom: 6px;
+        }
+
+        .tea-item-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+            color: #ffe4e6;
+        }
+
+        .tea-item-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tea-item-list span.badge {
+            background: rgba(244, 63, 94, 0.2);
+            color: #fb7185;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* Đồng Hồ Đếm Ngược */
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px 20px;
+            border: 1px solid rgba(244, 114, 182, 0.2);
+            text-align: center;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .countdown-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: #e11d48;
+        }
+
+        .countdown-label {
+            font-size: 10px;
+            color: #64748b;
+            font-weight: 700;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Timeline Lịch Trình */
+        .timeline-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px 20px;
+            border: 1px solid rgba(244, 114, 182, 0.2);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 25px;
+            margin-top: 10px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: #f43f5e;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #2c1a1d;
+            border: 2px solid #fb7185;
+        }
+
+        .timeline-card {
+            background: #ffffff;
+            color: #1e293b;
+            padding: 16px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline-time {
+            color: #e11d48;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .timeline-heading {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .timeline-desc {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Bộ Sưu Tập Ảnh */
+        .gallery-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px 20px;
+            border: 1px solid rgba(244, 114, 182, 0.2);
+        }
+
+        .gallery-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .gallery-img {
+            width: 100%;
+            border-radius: 16px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Form RSVP */
+        .rsvp-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px 20px;
+            border: 1px solid rgba(244, 114, 182, 0.2);
+            text-align: center;
+        }
+
+        .rsvp-subtitle {
+            font-size: 13px;
+            color: #fca5a5;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+
+        .rsvp-form-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: left;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            background: #f8fafc;
+            color: #1e293b;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: #f43f5e;
+            background: #ffffff;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Nút Bấm */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, #f43f5e, #e11d48);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.4);
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 63, 94, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffe4e6;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer & Thank You */
+        .footer-box {
+            text-align: center;
+            padding: 30px 10px 10px;
+        }
+
+        .thank-you-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 58px;
+            color: #fecdd3;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(244, 63, 94, 0.3);
+        }
+
+        .footer-desc {
+            font-size: 14px;
+            color: #fca5a5;
+            margin-bottom: 15px;
+        }
+
+        .copyright {
+            font-size: 11px;
+            color: #9f1239;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .excel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #fecdd3;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            background: rgba(244, 63, 94, 0.15);
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .excel-link:hover {
+            background: rgba(244, 63, 94, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- THIỆP CHÍNH -->
+        <div class="card">
+            <span class="tag">💍 Thiệp Mời Lễ Cưới</span>
+            
+            <div class="avatar-box">
+                <img class="avatar" src="https://i.ibb.co/VcP7Q0r2/1786693136148-189265785139651749-2669317859283724302-97c237aba4a6481901434ef7a228dbfc.jpg" alt="Chú Rể & Cô Dâu">
+            </div>
+            
+            <h2>Save The Date</h2>
+            <h1>Lễ Thành Hôn</h1>
+            <div class="couple-names">TRẦN TRƯƠNG THIỆN PHƯỚC ❤️ LÊ ANH THƯ</div>
+            
+            <div class="info-box">
+                <div class="info-item">💒 <strong>Địa điểm:</strong> Nhà Hàng Tiệc Cưới Gia Hân</div>
+                <div class="info-item">📍 <strong>Địa chỉ:</strong> Đường 2 Tháng 9, TP. Đà Nẵng</div>
+                <div class="info-item">⏰ <strong>Thời gian:</strong> 11:00 AM • Ngày 14/02/2031 (Lễ Valentine)</div>
+                <div class="info-item">📅 <strong>Âm lịch:</strong> Ngày 23 tháng 01 năm Tân Hợi</div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn" onclick="openMap()">📍 Chỉ Đường Đến Nhà Hàng</button>
+                <button class="btn btn-secondary" onclick="scrollToRSVP()">💌 Mừng Cưới & Gửi Lời Chúc</button>
+            </div>
+        </div>
+
+        <!-- LỜI NGỎ -->
+        <div class="quote-box">
+            <div class="section-sub">LỜI NGỎ</div>
+            <p class="quote-text">“Sự hiện diện của Quý vị là niềm hạnh phúc và vinh hạnh lớn nhất đối với vợ chồng chúng tôi.”</p>
+        </div>
+
+        <!-- THỰC ĐƠN TIỆC CƯỚI CHÍNH (5 SAO KÈM ẢNH) -->
+        <div class="menu-box">
+            <div class="section-sub">WEDDING MENU</div>
+            <div class="section-title">Thực Đơn Tiệc Cưới 5 Sao</div>
+
+            <div class="menu-grid">
+                <!-- Món 01 -->
+                <div class="menu-item-card">
+                    <div class="menu-num">01</div>
+                    <img class="menu-thumb" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=200&q=80" alt="Bào Ngư Vi Cá Hải Sâm">
+                    <div class="menu-detail">
+                        <span class="menu-vn">Bào Ngư Vi Cá Hải Sâm Sốt Bào Ngư</span>
+                        <span class="menu-en">Abalone with Sea Cucumber in Abalone Sauce</span>
+                    </div>
+                </div>
+
+                <!-- Món 02 -->
+                <div class="menu-item-card">
+                    <div class="menu-num">02</div>
+                    <img class="menu-thumb" src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=200&q=80" alt="Súp Vi Cá Bào Ngư">
+                    <div class="menu-detail">
+                        <span class="menu-vn">Súp Vi Cá Bào Ngư</span>
+                        <span class="menu-en">Shark Fin Soup with Abalone</span>
+                    </div>
+                </div>
+
+                <!-- Món 03 -->
+                <div class="menu-item-card">
+                    <div class="menu-num">03</div>
+                    <img class="menu-thumb" src="https://images.unsplash.com/photo-1559737122-a9b1c713b194?auto=format&fit=crop&w=200&q=80" alt="Tôm Hùm Alaska Nướng Phô Mai">
+                    <div class="menu-detail">
+                        <span class="menu-vn">Tôm Hùm Alaska Nướng Phô Mai</span>
+                        <span class="menu-en">Grilled Alaska Lobster with Cheese</span>
+                    </div>
+                </div>
+
+                <!-- Món 04 -->
+                <div class="menu-item-card">
+                    <div class="menu-num">04</div>
+                    <img class="menu-thumb" src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=200&q=80" alt="Cua Hoàng Đế Sốt Singapore">
+                    <div class="menu-detail">
+                        <span class="menu-vn">Cua Hoàng Đế Sốt Singapore</span>
+                        <span class="menu-en">King Crab with Singapore Chili Sauce</span>
+                    </div>
+                </div>
+
+                <!-- Món 05 -->
+                <div class="menu-item-card">
+                    <div class="menu-num">05</div>
+                    <img class="menu-thumb" src="https://images.unsplash.com/photo-1603105037880-880cd4edfb0d?auto=format&fit=crop&w=200&q=80" alt="Yến Sào Hầm Gà Ác">
+                    <div class="menu-detail">
+                        <span class="menu-vn">Yến Sào Tinh Chế Hầm Gà Ác</span>
+                        <span class="menu-en">Double-boiled Bird's Nest with Black Chicken</span>
+                    </div>
+                </div>
+
+                <!-- Món 06 -->
+                <div class="menu-item-card">
+                    <div class="menu-num">06</div>
+                    <img class="menu-thumb" src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=200&q=80" alt="Sò Điệp Nhật Áp Chảo">
+                    <div class="menu-detail">
+                        <span class="menu-vn">Sò Điệp Nhật Áp Chảo Sốt Trứng Cá Tầm</span>
+                        <span class="menu-en">Pan-seared Japanese Scallop with Caviar Sauce</span>
+                    </div>
+                </div>
+
+                <!-- Món 07 -->
+                <div class="menu-item-card">
+                    <div class="menu-num">07</div>
+                    <img class="menu-thumb" src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=200&q=80" alt="Bò Wagyu A5 Sốt Truffle">
+                    <div class="menu-detail">
+                        <span class="menu-vn">Bò Wagyu A5 Áp Chảo Sốt Truffle</span>
+                        <span class="menu-en">Pan-seared Wagyu A5 Beef with Truffle Sauce</span>
+                    </div>
+                </div>
+
+                <!-- Món 08 -->
+                <div class="menu-item-card">
+                    <div class="menu-num">08</div>
+                    <img class="menu-thumb" src="https://images.unsplash.com/photo-1514944288352-fffac99f0bdf?auto=format&fit=crop&w=200&q=80" alt="Gan Ngỗng Pháp Áp Chảo">
+                    <div class="menu-detail">
+                        <span class="menu-vn">Gan Ngỗng Pháp Áp Chảo Sốt Vang Đỏ</span>
+                        <span class="menu-en">Pan-seared Foie Gras with Red Wine Sauce</span>
+                    </div>
+                </div>
+
+                <!-- Món 09 -->
+                <div class="menu-item-card">
+                    <div class="menu-num">09</div>
+                    <img class="menu-thumb" src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=200&q=80" alt="Caviar & Bánh Blini">
+                    <div class="menu-detail">
+                        <span class="menu-vn">Caviar Cao Cấp & Bánh Blini</span>
+                        <span class="menu-en">Premium Caviar with Blini</span>
+                    </div>
+                </div>
+
+                <!-- Món 10 -->
+                <div class="menu-item-card">
+                    <div class="menu-num">10</div>
+                    <img class="menu-thumb" src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=200&q=80" alt="Dessert Hoàng Kim">
+                    <div class="menu-detail">
+                        <span class="menu-vn">Dessert Hoàng Kim</span>
+                        <span class="menu-en">Golden Royal Dessert</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MENU TIỆC TRÀ & ĂN VẶT NHẸ -->
+            <div style="margin-top: 30px;" class="section-sub">TIỆC TRÀ BẢO BÈ</div>
+            <div class="section-title" style="font-size: 18px; margin-bottom: 10px;">Món Ăn Vặt & Đồ Uống</div>
+
+            <div class="tea-menu-category">
+                <img class="tea-menu-img" src="https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=600&q=80" alt="Đồ uống hot trend">
+                <div class="tea-cat-title">🧋 Đồ Uống Hot Trend</div>
+                <ul class="tea-item-list">
+                    <li>Trà Sữa Ô Long Đậm Vị <span class="badge">Must try</span></li>
+                    <li>Trà Mãng Cầu Đắc Lắc</li>
+                    <li>Cà Phê Muối Xứ Huế</li>
+                    <li>Trà Trái Cây Nhiệt Đới Tươi</li>
+                </ul>
+            </div>
+
+            <div class="tea-menu-category">
+                <img class="tea-menu-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" alt="Món ăn vặt">
+                <div class="tea-cat-title">🍢 Món Ăn Vặt Gây Nghiện</div>
+                <ul class="tea-item-list">
+                    <li>Mì Cay Hàn Quốc Hải Sản <span class="badge">Hot</span></li>
+                    <li>Mẹt Cá Viên Chiên Nước Mắm</li>
+                    <li>Bánh Bánh Bao Xá Xíu Phô Mai</li>
+                    <li>Chân Gà Sốt Thái Sả Tắc</li>
+                    <li>Bánh Tráng Chấm Sốt Bơ Tắc</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ĐẾM NGƯỢC THỜI GIAN -->
+        <div class="countdown-box">
+            <div class="section-sub">ĐẾM NGƯỢC</div>
+            <div class="section-title">Ngày Trọng Đại</div>
+
+            <div class="countdown-grid">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">NGÀY</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">GIỜ</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">PHÚT</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">GIÂY</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LỊCH TRÌNH TIỆC CƯỚI -->
+        <div class="timeline-box">
+            <div class="section-sub">LỊCH TRÌNH</div>
+            <div class="section-title">Chương Trình Tiệc Cưới</div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-time">11:00 AM</div>
+                        <div class="timeline-heading">Đón Khách</div>
+                        <div class="timeline-desc">Đón tiếp quan khách & chụp ảnh lưu niệm cùng Chú Rể Thiện Phước & Cô Dâu Anh Thư</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-time">11:30 AM</div>
+                        <div class="timeline-heading">Lễ Thành Hôn</div>
+                        <div class="timeline-desc">Nghi thức cắt bánh, rót rượu mừng & nâng ly chúc phúc</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-time">12:00 PM</div>
+                        <div class="timeline-heading">Khai Tiệc</div>
+                        <div class="timeline-desc">Thưởng thức tiệc mừng & giao lưu văn nghệ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BỘ SƯU TẬP ẢNH CƯỚI -->
+        <div class="gallery-box">
+            <div class="section-sub">ALBUM CƯỚI</div>
+            <div class="section-title">Khoảnh Khắc Hạnh Phúc</div>
+
+            <div class="gallery-grid">
+                <img class="gallery-img" src="https://i.ibb.co/RkCkqRQn/1786693004545-189265785139651749-2669317859283724302-ab3346343e5693654355a0df8529840b.jpg" alt="Ảnh cưới 1">
+                <img class="gallery-img" src="https://i.ibb.co/N66BcMft/1786693004460-189265785139651749-2669317859283724302-b810b53bcd1983efba7fd91a9e0926a4.jpg" alt="Ảnh cưới 2">
+                <img class="gallery-img" src="https://i.ibb.co/VYpjN9FT/1786693004660-189265785139651749-2669317859283724302-7232816bec7fe4440e6f512415714f8d.jpg" alt="Ảnh cưới 3">
+                <img class="gallery-img" src="https://i.ibb.co/WLC3DRR/1786693004787-189265785139651749-2669317859283724302-f829c9cf0bd875fb33c92bb091216c1a.jpg" alt="Ảnh cưới 4">
+            </div>
+        </div>
+
+        <!-- FORM XÁC NHẬN THAM DỰ -->
+        <div class="rsvp-box" id="rsvp-section">
+            <div class="section-title" style="font-size: 24px; margin-bottom: 8px;">Xác Nhận Tham Dự</div>
+            <p class="rsvp-subtitle">Vui lòng phản hồi sớm để chúng tôi chuẩn bị đón tiếp tốt nhất!</p>
+
+            <div class="rsvp-form-card">
+                <form id="guestForm" onsubmit="handleRSVP(event)">
+                    <div class="form-group">
+                        <label for="fullname">Họ và tên của bạn *</label>
+                        <input type="text" id="fullname" class="form-input" placeholder="Ví dụ: Nguyễn Văn A" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Lời chúc dành cho Phước & Thư 💕</label>
+                        <textarea id="message" class="form-textarea" placeholder="Gửi lời chúc hạnh phúc..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">TÔI SẼ ĐẾN THAM DỰ ✨</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- FOOTER & THANK YOU -->
+        <div class="footer-box">
+            <div class="thank-you-title">Thank You</div>
+            <div class="footer-desc">Rất hân hạnh được đón tiếp Quý Khách!<br><strong>14.02.2031</strong></div>
+            <div class="copyright">
+                © 2031 TRẦN TRƯƠNG THIỆN PHƯỚC & LÊ ANH THƯ
+            </div>
+
+            <button class="excel-link" onclick="downloadCSV()">
+                📊 Tải danh sách Khach_Moi_Cuoi.csv
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Chỉ đường Google Maps
+        function openMap() {
+            window.open('https://www.google.com/maps/search/?api=1&query=Nha+hang+tiec+cuoi+Gia+Han+duong+2+thang+9+Da+Nang', '_blank');
+        }
+
+        // 2. Cuộn tới phần RSVP
+        function scrollToRSVP() {
+            document.getElementById('rsvp-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 3. Đếm ngược đến 14/02/2031 11:00 AM
+        const targetDate = new Date('2031-02-14T11:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById('days').innerText = "00";
+                document.getElementById('hours').innerText = "00";
+                document.getElementById('minutes').innerText = "00";
+                document.getElementById('seconds').innerText = "00";
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 4. Quản lý danh sách khách
+        let guestList = JSON.parse(localStorage.getItem('weddingGuestList')) || [];
+
+        function handleRSVP(event) {
+            event.preventDefault();
+            const name = document.getElementById('fullname').value.trim();
+            const msg = document.getElementById('message').value.trim();
+
+            if (name) {
+                guestList.push({
+                    name: name,
+                    message: msg || 'Không có ghi chú',
+                    time: new Date().toLocaleString('vi-VN')
+                });
+                localStorage.setItem('weddingGuestList', JSON.stringify(guestList));
+                alert(`Cảm ơn ${name} đã gửi lời chúc! Hẹn gặp lại bạn tại buổi lễ ❤️`);
+                document.getElementById('guestForm').reset();
+            }
+        }
+
+        function downloadCSV() {
+            if (guestList.length === 0) {
+                alert('Chưa có khách mời nào xác nhận tham dự!');
+                return;
+            }
+
+            let csvContent = "\uFEFF";
+            csvContent += "STT,Họ và Tên,Lời Chúc / Ghi Chú,Thời Gian Đăng Ký\n";
+
+            guestList.forEach((guest, index) => {
+                let cleanName = `"${guest.name.replace(/"/g, '""')}"`;
+                let cleanMsg = `"${guest.message.replace(/"/g, '""')}"`;
+                csvContent += `${index + 1},${cleanName},${cleanMsg},"${guest.time}"\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Danh_Sach_Khach_Moi_Cuoi.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
